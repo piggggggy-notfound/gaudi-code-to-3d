@@ -6,7 +6,15 @@
 
 ![马塔罗木拱、翻转的悬索和圣家堂学校的波浪屋面。每个镜头下方同步展示模型与代码。](docs/process.gif)
 
-原片用一分钟讲了 16 件作品。开源版选取其中能完全由代码生成的场景，组成 **25 秒无声短片**。建模、预览和渲染都可以在本地完成，无需 DCC 软件、生成服务账号或付费点数。
+原片用一分钟讲了 16 件作品。开源版选取其中能完全由代码生成的场景，组成 **25 秒有声短片**。建模、预览和渲染都可以在本地完成，无需 DCC 软件、生成服务账号或付费点数。
+
+[中文短片 · MP4](https://github.com/piggggggy-notfound/gaudi-code-to-3d/releases/download/v1.1.0/reel-portrait-zh.mp4) · [英文短片 · MP4](https://github.com/piggggggy-notfound/gaudi-code-to-3d/releases/download/v1.1.0/reel-portrait-en.mp4) · [完整配乐 · MP3](audio/gaudi-score.mp3) · [无损原轨 · WAV](https://github.com/piggggggy-notfound/gaudi-code-to-3d/releases/download/v1.1.0/gaudi-score.wav)
+
+## 配乐
+
+这首 96 秒的器乐配乐由 OpenAI Sound 为《西班牙需要高迪》生成。短片使用最后 25 秒，单独渲染某个场景时也会从它在短片里的对应位置起奏。[音频脚本](src/score.py) 按每帧 2,000 个采样点裁切，处理首尾淡入淡出，直接保留原视频流。横版、竖版和中英文版默认都有配乐，需要无声画面时在渲染命令后加 `--silent`。
+
+展厅下方可以播放完整配乐。进入页面时默认暂停，点播放后切换模型不会打断音乐。上方的 GIF 仅展示画面。
 
 ## 先看一座屋顶
 
@@ -78,4 +86,4 @@ python3 gaudi.py render schools --layout wide --language zh --width 1080
 
 本项目是对安东尼·高迪及其合作者作品的独立演绎。中殿彩窗和悬索网络按数学规则生成。馆内展品为 1983 年的复原件，实际彩窗由 Joan Vila-Grau 设计。项目与馆方无隶属或授权合作关系。
 
-[MIT 许可](LICENSE)适用于项目有权授权的原创代码和文档。第三方建筑、艺术品和商标的权利仍归各自权利人。发布浏览器版本请保留 [Three.js 许可](gallery/THREE-LICENSE.txt)。原片母版、配乐、环境录音、第三方模型及设定图均未收录。详见[来源与许可范围](NOTICE.md)。
+[MIT 许可](LICENSE)适用于项目有权授权的原创代码和文档。第三方建筑、艺术品和商标的权利仍归各自权利人。发布浏览器版本请保留 [Three.js 许可](gallery/THREE-LICENSE.txt)。原片母版、环境录音、第三方模型及设定图均未收录。详见[来源与许可范围](NOTICE.md)。

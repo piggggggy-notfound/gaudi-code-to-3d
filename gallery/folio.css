@@ -87,7 +87,23 @@ legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); ove
 label { font-size: var(--label); gap: var(--s3) }
 input { margin: 0; accent-color: var(--cinnabar); width: 55% }
 footer { gap: var(--s2); color: var(--dim); padding-block: var(--s4); font-size: var(--small); flex-wrap: wrap }
+.score {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s5);
+  padding-block: var(--s2);
+  border-bottom: var(--rule);
+  font: var(--press-weight) var(--small)/var(--leading) var(--press-numbers);
+}
+.score span { color: var(--dim); font-weight: var(--regular) }
+.score a { color: var(--press-red) }
+.score audio { width: 100%; min-width: 0; height: var(--hit); mix-blend-mode: multiply }
 @media (max-width: 760px) {
+  .score { grid-template-columns: 1fr auto; gap: 0 var(--s2) }
+  .score audio { grid-area: 2 / 1 / auto / -1 }
+  .score a { grid-area: 1 / 2 }
+
   :root { --bar: 66px; --wordmark: clamp(17px, 5vw, 22px) }
   main { display: block }
   #stage { min-height: clamp(280px, 46svh, 440px); border: 0 }

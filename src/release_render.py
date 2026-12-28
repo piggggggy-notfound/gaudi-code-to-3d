@@ -15,7 +15,8 @@ from cut import frame
 from titles import base, plate, clean
 from press import guard
 
-FPS = 24
+from score import FPS, TRACK, mux
+
 RANGES = {("cast" if s == "workshop" else s): (a, b) for s, a, b in views.shots}
 
 
@@ -68,6 +69,8 @@ def assemble(options, scene, numbers, folder, dst):
 
 
 def render(options, counts):
+    if not options.silent and not TRACK.is_file():
+        raise FileNotFoundError("Missing audio/gaudi-score.mp3. Restore it or use --silent.")
     views.counts = counts
     clean(16, 16).save("work/empty.png")
     width = options.width
@@ -109,5 +112,9 @@ def render(options, counts):
                                  "-show_entries", "stream=nb_frames", "-of", "csv=p=0", movie])
         if int(count) != length:
             raise RuntimeError("Unexpected frame count")
+        if not options.silent:
+            scored = scratch / "with-music.mp4"
+            mux(movie, scored, RANGES, options.scene, length)
+            movie = scored
         os.replace(movie, dest)
     print(f"{dest}  {width} × {height}  {length / FPS:.2f} s")

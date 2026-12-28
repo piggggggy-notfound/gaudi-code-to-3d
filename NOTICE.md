@@ -14,4 +14,8 @@ The [MIT license](LICENSE) applies to this project's original software and docum
 
 The local browser viewer bundles Three.js when you build it. Keep the [Three.js MIT notice](gallery/THREE-LICENSE.txt) with copies of that viewer. Other dependencies are installed separately under their own terms. The Mac renderer uses locally installed system fonts.
 
-The original short *Spain Needs Gaudí* contains additional work. Its finished masters, sound recordings, third-party meshes, generated concept art and external models are outside this release. The repository contains no provider credentials or generation jobs. The preview GIF and PNGs are generated from the included procedural studies.
+## Soundtrack
+
+The [96-second instrumental](audio/gaudi-score.mp3) was generated with [OpenAI Sound](https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex) for *Spain Needs Gaudí*. The same recording is available as a lossless WAV in the release. Both are stereo at 48 kHz. The film plays 01:11–01:36 with a fade at each end. The recording is included for use with the project and its rendered films. The software license does not separately relicense the recording.
+
+The original one-minute film also contains other material. Its masters, sound effects, ambient recordings, external meshes and concept art are outside this release. The repository contains no provider credentials or generation jobs. The preview GIF and PNGs are generated from the included procedural studies.

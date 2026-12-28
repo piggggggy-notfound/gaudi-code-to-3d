@@ -301,6 +301,24 @@ $('#wire').onclick=()=>{
  button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true')
  wireframe()
 }
+// Python's basic file server may return 200 for every Range request.
+// Load this small local track once so the native player can seek anywhere.
+async function prepareScore() {
+ const player=$('.score audio')
+ if(location.protocol==='file:')return
+ try{
+  const response=await fetch(player.src)
+  if(!response.ok)return
+  const track=await response.blob()
+  if(!player.paused||player.currentTime!==0)return
+  player.preload='metadata'
+  player.src=URL.createObjectURL(track)
+ }catch{
+  // The original media URL and download link remain available.
+ }
+}
+prepareScore()
+
 const query=new URL(location.href).searchParams.get('model')
 const initial=studies.findIndex(item=>item.id===query)
 show(initial<0 ? studies.findIndex(item=>item.id==='chains') : initial)

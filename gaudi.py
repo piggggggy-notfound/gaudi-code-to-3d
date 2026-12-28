@@ -90,13 +90,14 @@ def main():
     verbs.add_parser("list", help="print procedural scene names")
     model = verbs.add_parser("model", help="build models/NAME.glb")
     model.add_argument("scene", choices=[*SCENES, "all"])
-    film = verbs.add_parser("render", help="render a silent movie on a Metal ray tracing Mac")
+    film = verbs.add_parser("render", help="render a movie on a Metal ray tracing Mac")
     film.add_argument("scene", choices=[*SCENES, "reel"])
     film.add_argument("--width", type=int, choices=(540, 1080), default=540)
     film.add_argument("--layout", choices=("portrait", "wide"), default="portrait")
     film.add_argument("--language", choices=("en", "zh"), default="en")
     film.add_argument("--samples", type=int, choices=range(1, 33), default=6, metavar="1..32")
     film.add_argument("--frames", type=int, help="limit the clip, useful for a smoke test")
+    film.add_argument("--silent", action="store_true", help="omit the instrumental score")
     args = parser.parse_args()
     if args.command == "list":
         for name, label in SCENES.items():

@@ -28,6 +28,10 @@ gallery/mesh/
 *.mov
 *.wav
 *.mp3
+!/audio/gaudi-score.mp3
+*.dat
+*.flac
+*.m4a
 *.log
 *.zip
 *.geo
