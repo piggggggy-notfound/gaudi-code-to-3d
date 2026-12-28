@@ -1,0 +1,98 @@
+/* The drawing and its notes sit on a single sheet. */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0 auto;
+  width: var(--wrap);
+  color: var(--ink);
+  background: var(--paper);
+  font: var(--regular) var(--text)/var(--leading) var(--sans);
+  --rule: var(--line) solid var(--hair);
+  --grid: calc(3 * var(--film-grid));
+}
+h1,h2,p { margin: 0 }
+header,footer,nav,label,.actions { display: flex; align-items: center; justify-content: space-between }
+header { height: var(--bar); border-bottom: var(--rule) }
+h1 { font-size: var(--wordmark) }
+h1 span,#save,#when,#command,button[aria-pressed=true] { color: var(--press-red) }
+header svg { width: min(24vw, 150px) }
+main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); border-bottom: var(--rule) }
+#stage {
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: max(var(--stage-min), 72svh);
+  background: linear-gradient(90deg, var(--hair) 1px, transparent 1px),
+              linear-gradient(var(--hair) 1px, transparent 1px);
+  --hair: rgb(84 65 48 / 6%);
+  background-size: var(--grid) var(--grid);
+  background-position: center;
+  border-right: var(--rule);
+}
+#stage::before {
+  content: "";
+  position: absolute;
+  width: min(66%, 60svh);
+  aspect-ratio: 1;
+  border: var(--line) dashed rgb(164 55 33 / 28%);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+canvas { position: absolute; inset: 0; cursor: grab }
+canvas:active { cursor: grabbing }
+#loading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: var(--s4);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: var(--s3);
+  background: var(--fade-paper);
+}
+#message { max-width: var(--measure) }
+code,select,#mesh-info { font: var(--regular) var(--small)/var(--leading) var(--mono) }
+article { padding: var(--s7) 0 var(--s7) clamp(var(--s5),4vw,var(--copy-pad)); align-self: center; min-width: 0 }
+#when { margin-top: var(--s8); font-size: var(--subtitle) }
+h2 { font-size: var(--name); line-height: var(--headline); margin: var(--s3) 0; text-wrap: balance }
+#note { line-height: var(--reading); max-width: var(--measure) }
+nav { gap: var(--s2); border-block: var(--rule) }
+select { min-width: 0; flex: 1; padding-inline: var(--s1) }
+button,a,select,input { min-width: var(--hit); min-height: var(--hit); cursor: pointer }
+button,a,select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+}
+button,a { padding: 0; font: var(--medium) var(--label)/var(--leading) var(--sans) }
+button:disabled,input:disabled { cursor: default }
+nav button { font-size: var(--arrow) }
+:is(button[aria-pressed=true],#retry,#save,button:enabled:hover) {
+  text-decoration: underline;
+  text-underline-offset: var(--underline);
+  text-decoration-thickness: var(--line);
+}
+button:enabled:hover,select:hover { color: var(--cinnabar) }
+:focus-visible { outline: var(--focus); outline-offset: var(--focus-gap) }
+fieldset { min-width: 0; padding: 0; margin: var(--s7) 0 var(--s4); border: 0; border-block: var(--rule) }
+legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+label { font-size: var(--label); gap: var(--s3) }
+input { margin: 0; accent-color: var(--cinnabar); width: 55% }
+footer { gap: var(--s2); color: var(--dim); padding-block: var(--s4); font-size: var(--small); flex-wrap: wrap }
+@media (max-width: 760px) {
+  :root { --bar: 66px; --wordmark: clamp(17px, 5vw, 22px) }
+  main { display: block }
+  #stage { min-height: clamp(280px, 46svh, 440px); border: 0 }
+  article { padding: 0 0 var(--s3) }
+  #when,fieldset { margin-top: var(--s4) }
+  h2 { margin-block: var(--s2) }
+  fieldset { margin-bottom: var(--s2) }
+}

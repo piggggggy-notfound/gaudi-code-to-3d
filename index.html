@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf8f0">
+  <title>Gaudí · Code to 3D</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="gallery/tokens.css">
+  <link rel="stylesheet" href="gallery/folio.css">
+</head>
+<body>
+<header>
+  <h1 class="logo">Gaudí <span>/</span> Code to 3D</h1>
+  <svg aria-hidden="true" width="150" height="48" viewBox="0 0 150 48" fill="none" stroke="currentColor">
+    <path d="M4 8Q48 88 146 9M4 8Q48 65 146 9M4 8Q48 42 146 9M4 8Q48 19 146 9" opacity=".55"/>
+    <path d="M4 8Q48 76 146 9" stroke="var(--cinnabar)" stroke-dasharray="4 3"/>
+    <circle cx="4" cy="8" r="3" fill="var(--cinnabar)" stroke="none"/>
+    <circle cx="146" cy="9" r="3" fill="var(--cinnabar)" stroke="none"/>
+  </svg>
+</header>
+<main>
+  <section id="stage" aria-labelledby="title">
+    <div id="loading" role="status">
+      <p id="message">Build the viewer with <code>npm install</code> and <code>npm run build</code>, then serve the project over HTTP.</p>
+      <code id="command" hidden></code>
+      <button id="retry" hidden>Try again</button>
+    </div>
+    <noscript>This viewer requires JavaScript.</noscript>
+  </section>
+  <article>
+    <nav aria-label="Study selection">
+      <button id="prev" aria-label="Previous study">←</button>
+      <select id="study" aria-label="Choose a study"></select>
+      <button id="next" aria-label="Next study">→</button>
+    </nav>
+    <div id="when"></div>
+    <h2 id="title" aria-live="polite">Architectural studies</h2>
+    <p id="note"></p>
+    <fieldset disabled>
+      <legend>Lighting and view</legend>
+      <label for="sun">Sun angle <input id="sun" type="range" min="0" max="100" value="32"></label>
+      <div class="actions">
+        <button id="wire" aria-pressed="false">Wireframe</button>
+        <button id="reset">Reset view</button>
+      </div>
+    </fieldset>
+    <a id="save" download hidden>Download GLB ↓</a>
+  </article>
+</main>
+<footer>
+  <p>Drag to orbit. Pinch or scroll to zoom.</p>
+  <p id="mesh-info"></p>
+</footer>
+<script src="gallery/app.js"></script>
+</body>
+</html>

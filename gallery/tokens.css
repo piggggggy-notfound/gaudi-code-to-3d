@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light;
+  --white: #fdfdfd;
+  --paper: #FAF8F0;
+  --film-ink: #1B1B18;
+  --film-dim: #666454;
+  --reverse-ink: #FFFFFF;
+  --reverse-dim: #C3C0AE;
+  --ink: var(--film-ink);
+  --dim: var(--film-dim);
+  --cinnabar: #a43721;
+  --fade-paper: rgb(250 248 240 / 91%);
+  --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+  --type: "SFMono-Regular", Menlo, "Courier New", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+  --regular: 400;
+  --medium: 500;
+  --text: 15px;
+  --label: 14px;
+  --small: 13px;
+  --wordmark: 24px;
+  --name: clamp(24px, 2.23vw, 36px);
+  --subtitle: 17px;
+  --arrow: 23px;
+  --tight: -.028em;
+  --compact: -.012em;
+  --word-space: -.045em;
+  --leading: 1.46;
+  --reading: 1.78;
+  --headline: 1.18;
+  --line: 1px;
+  --focus: 2px solid var(--cinnabar);
+  --focus-gap: 3px;
+  --radius: 0;
+  --play-radius: 2px;
+  --film-title: 76px;
+  --film-name: 48px;
+  --film-quote: 42px;
+  --film-caption: 32px;
+  --film-margin: 8%;
+  --film-grid: 8px;
+  --film-step: 208ms;
+  --film-warm: #e5a380;
+  --film-falloff: #0e0d0c;
+  --film-shadow: none;
+  --hit: 44px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+  --underline: .38em;
+  --wrap: min(92%, 1520px);
+  --bar: 76px;
+  --nav-spacing: clamp(12px, 2vw, 32px);
+  --cinema-width: min(100%, 146vh);
+  --cinema-ratio: 2;
+  --imprint-x: 10.75%;
+  --imprint-y: 23.5%;
+  --title-size: clamp(18px, 3.34cqw, 52px);
+  --title-leading: 1.115;
+  --title-track: -.035em;
+  --line-two: .94em;
+  --line-three: 2.54em;
+  --play-offset: clamp(8px, 2.3cqw, 34px);
+  --play-icon: 10px;
+  --play-gap: var(--s3);
+  --year-size: clamp(11px, 1.06cqw, 16px);
+  --year-width: 24%;
+  --year-bottom: 14%;
+  --year-angle: -9deg;
+  --dash: .42em;
+  --pitch: .73em;
+  --strip-width: clamp(166px, 14.85vw, 226px);
+  --strip-gap: var(--s4);
+  --rail-top: var(--s5);
+  --rail-bottom: var(--s2);
+  --panel-height: min(63vh, 746px);
+  --stage-min: 420px;
+  --stage-controls: var(--s5);
+  --dial-width: clamp(88px, 11vw, 158px);
+  --sheet-limit: 66vh;
+  --copy-pad: clamp(28px, 4.2vw, 70px);
+  --measure: 28em;
+  --enter: var(--film-step);
+  --ease: cubic-bezier(.2,.7,.2,1);
+
+  --hair: rgb(27 27 24 / 20%);
+  --panel: #f1eee6;
+  --compare-margin: min(92%,1450px);
+  --compare-limit: min(100%,max(960px,130vh));
+  --compare-name: clamp(18px,1.65vw,24px);
+  --compare-gutter: clamp(8px,1.2vw,19px);
+  --compare-header-mobile: 60px;
+  --compare-image-mobile: min(100%,34vh);
+  --compare-thumb: 32px;
+  --compare-view: max(155%,1120px);
+  --image-mark: 86%;
+}
+:root {
+  --press-serif: "Songti SC","Songti TC","STSong","SimSun",serif;
+  --press-numbers: "Courier Bold", Courier, "Courier New", monospace;
+  --press-red: #912a19;
+  --press-carbon: #181512;
+  --press-size: 36px;
+  --press-period: 42px;
+  --press-spanish: 29px;
+  --press-english: 38px;
+  --press-line-shift: 10px;
+  --press-settle: 500ms;
+  --press-secondary: #524237;
+  --press-cream: #ffebce;
+  --press-period-y: 721px;
+  --press-label-y: 785px;
+  --press-surface: #f6f2e8;
+  --press-width: clamp(104px, 23.8cqw, 362px);
+  --press-grain: .44;
+  --press-weight: 700;
+  --press-dust: 192px;
+  --press-tilt: -1.8deg;
+  --press-letter: .008em;
+}
+/* Print the titles on the sheet. The transport and help copy stay sans-serif. */
+:is(.logo,.brand,#meta,#position,#zcount,#when,#strip b) {
+  font-family: var(--press-numbers);
+  font-weight: var(--press-weight);
+  letter-spacing: var(--press-letter);
+}
+:is(.logo,.brand) { transform: rotate(var(--press-tilt)) }
+#strip b { color:var(--press-red) }
+#strip button span, article h2, #title {
+  font-family: var(--press-serif);
+  font-weight:var(--press-weight);
+  letter-spacing: var(--press-letter);
+}

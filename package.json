@@ -1,0 +1,13 @@
+{
+  "name": "gaudi-code-to-3d",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/viewer.js --bundle --minify --outfile=gallery/app.js"
+  },
+  "dependencies": {
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
